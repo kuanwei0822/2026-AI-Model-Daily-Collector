@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="800" viewBox="0 0 1420 800" font-family="'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrWarn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="800" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="710" y="62" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">AI-Model-Daily-Collector 架構（V2）</text>
+
+  <!-- Zones -->
+  <rect x="300" y="100" width="460" height="660" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="324" y="132" font-size="17" font-weight="700" fill="#1d4ed8">雲端（Anthropic Claude）</text>
+  <text x="324" y="154" font-size="13" fill="#3b82f6">自動・每日</text>
+
+  <rect x="820" y="100" width="360" height="660" rx="16" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="844" y="132" font-size="17" font-weight="700" fill="#0f172a">GitHub（公開 Repo）</text>
+  <text x="844" y="154" font-size="13" fill="#475569">main 受 ruleset 保護</text>
+
+  <!-- Web sources (external) -->
+  <rect x="40" y="350" width="210" height="110" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="145" y="385" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">公開網頁來源</text>
+  <text x="145" y="410" font-size="13" fill="#7c2d12" text-anchor="middle">官方 blog・release notes</text>
+  <text x="145" y="430" font-size="13" fill="#7c2d12" text-anchor="middle">GitHub releases・Hugging Face</text>
+
+  <!-- Cloud boxes -->
+  <rect x="340" y="180" width="380" height="96" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="368" cy="208" r="14" fill="#1d4ed8"/><text x="368" y="213" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="392" y="214" font-size="18" font-weight="700" fill="#0f172a">Anthropic Claude Scheduler</text>
+  <text x="392" y="242" font-size="14" fill="#475569">07:00 觸發 ②・08:00 觸發 ③</text>
+  <text x="392" y="262" font-size="14" fill="#475569">週一涵蓋 72 小時</text>
+
+  <rect x="340" y="330" width="380" height="130" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="368" cy="358" r="14" fill="#1d4ed8"/><text x="368" y="363" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="392" y="364" font-size="18" font-weight="700" fill="#0f172a">蒐集任務 Agent（07:00）</text>
+  <text x="392" y="392" font-size="14" fill="#475569">只用 WebSearch / WebFetch</text>
+  <text x="392" y="414" font-size="14" fill="#475569">產出固定格式報告 + JSON</text>
+  <text x="392" y="436" font-size="14" fill="#475569">push report/YYYYMMDD・開 PR</text>
+
+  <rect x="340" y="534" width="380" height="140" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="368" cy="562" r="14" fill="#1d4ed8"/><text x="368" y="567" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="392" y="568" font-size="18" font-weight="700" fill="#0f172a">檢查任務 Agent（08:00）</text>
+  <text x="392" y="598" font-size="14" fill="#475569">獨立 session，重新讀取來源</text>
+  <text x="392" y="620" font-size="14" fill="#475569">逐條標記 已核實 / 存疑 / 錯誤</text>
+  <text x="392" y="642" font-size="14" fill="#475569">在 PR 留查核 comment，不能 merge</text>
+
+  <text x="530" y="718" font-size="13.5" fill="#1d4ed8" text-anchor="middle">隔離：GitHub 憑證不進 VM，經 git proxy 存取</text>
+  <text x="530" y="740" font-size="13.5" fill="#1d4ed8" text-anchor="middle">WebFetch 放行清單：.claude/settings.json</text>
+
+  <!-- GitHub boxes -->
+  <rect x="850" y="180" width="300" height="96" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="878" cy="208" r="14" fill="#0f172a"/><text x="878" y="213" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="902" y="214" font-size="18" font-weight="700" fill="#0f172a">report/YYYYMMDD</text>
+  <text x="902" y="242" font-size="14" fill="#475569">reports/YYYYMMDD/</text>
+  <text x="902" y="262" font-size="14" fill="#475569">model-intel.md</text>
+
+  <rect x="850" y="350" width="300" height="110" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="878" cy="378" r="14" fill="#0f172a"/><text x="878" y="383" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <text x="902" y="384" font-size="18" font-weight="700" fill="#0f172a">Pull Request</text>
+  <text x="902" y="412" font-size="14" fill="#475569">報告 diff + 查核 comment</text>
+  <text x="902" y="434" font-size="14" fill="#475569">等待人工審核</text>
+
+  <rect x="850" y="534" width="300" height="140" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="878" cy="562" r="14" fill="#0f172a"/><text x="878" y="567" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <text x="902" y="568" font-size="18" font-weight="700" fill="#0f172a">main</text>
+  <text x="902" y="598" font-size="14" fill="#475569">Ruleset：必須透過 PR</text>
+  <text x="902" y="620" font-size="14" fill="#475569">禁止 force push・刪除</text>
+  <text x="902" y="642" font-size="14" fill="#475569">不設 bypass</text>
+
+  <text x="1000" y="718" font-size="13.5" fill="#334155" text-anchor="middle">限制：Agent 只推 report/*，不能改 main</text>
+  <text x="1000" y="740" font-size="13.5" fill="#334155" text-anchor="middle">App 僅授權本 repo</text>
+
+  <!-- Human review -->
+  <rect x="1220" y="330" width="170" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="1246" cy="358" r="14" fill="#15803d"/><text x="1246" y="363" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <text x="1268" y="364" font-size="18" font-weight="700" fill="#14532d">人工審核</text>
+  <text x="1238" y="396" font-size="13" fill="#166534">看 Files changed</text>
+  <text x="1238" y="418" font-size="13" fill="#166534">看查核 comment</text>
+  <text x="1238" y="440" font-size="13" fill="#166534">Merge 或 Close</text>
+  <text x="1238" y="462" font-size="13" fill="#166534">（手機也可以）</text>
+
+  <!-- Arrows: scheduler to collector -->
+  <line x1="530" y1="276" x2="530" y2="326" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Arrows: web sources to agents -->
+  <line x1="250" y1="405" x2="336" y2="405" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrWarn)"/>
+  <polyline points="145,460 145,640 336,640" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrWarn)"/>
+
+  <!-- Arrows: collector to branch (push) -->
+  <polyline points="720,370 790,370 790,228 846,228" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="760" y="282" width="60" height="26" rx="6" fill="#ffffff"/>
+  <text x="790" y="300" font-size="13" fill="#475569" text-anchor="middle">push</text>
+
+  <!-- Arrows: collector to PR (open) -->
+  <line x1="720" y1="420" x2="846" y2="420" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="752" y="392" width="62" height="24" rx="6" fill="#ffffff"/>
+  <text x="783" y="409" font-size="13" fill="#475569" text-anchor="middle">開 PR</text>
+
+  <!-- Arrows: reviewer to PR (comment) -->
+  <polyline points="720,590 810,590 810,446 846,446" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="774" y="500" width="72" height="44" rx="6" fill="#ffffff"/>
+  <text x="810" y="518" font-size="13" fill="#475569" text-anchor="middle">查核</text>
+  <text x="810" y="536" font-size="13" fill="#475569" text-anchor="middle">comment</text>
+
+  <!-- Arrows: branch to PR -->
+  <line x1="1000" y1="276" x2="1000" y2="346" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Arrows: PR to human -->
+  <line x1="1150" y1="405" x2="1216" y2="405" stroke="#15803d" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <!-- Arrows: human merge to main -->
+  <polyline points="1305,480 1305,604 1154,604" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="1318" y="560" font-size="13" font-weight="700" fill="#15803d">Merge</text>
+</svg>
